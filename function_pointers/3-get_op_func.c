@@ -26,12 +26,12 @@ int (*get_op_func(char *s))(int a, int b)
 	/*Go through array & make sure op is not empty*/
 	while (ops[i].op != NULL && s != NULL)
 	{
-		printf("Checking which operator to use...\n");
-		printf("Is it%s?\n", ops[i].op);
+		/*printf("Checking which operator to use...\n");
+		printf("Is it%s?\n", ops[i].op);*/
 
 		if (*s == (*ops[i].op))
 		{
-			printf("Success! The op is: %s\n", ops[i].op);
+			/*printf("Success! The op is: %s\n", ops[i].op);*/
 			return (ops[i].f);
 		}
 	
