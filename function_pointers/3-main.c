@@ -28,7 +28,7 @@ int main(int argc, char *argv[])
 	b = atoi(argv[3]);
 	res = 0;
 
-	if (strchr("+-*/%", *op) == NULL)
+	if (strchr("+-*/%", *op) == NULL || strlen(op) != 1)
 	{
 		printf("Error\n");
 		return (99);
