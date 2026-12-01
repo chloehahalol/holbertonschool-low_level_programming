@@ -13,6 +13,9 @@
 list_t *add_node(list_t **head, const char *str)
 {
 	list_t *new;
+	unsigned int length;
+
+	length = 0;
 
 	new = malloc(sizeof(list_t));
 
@@ -29,8 +32,12 @@ list_t *add_node(list_t **head, const char *str)
 		return (NULL);
 	}
 
-	new->len = strlen(new->str);
+	while (new->str[length] != '\0')
+	{
+		length++;
+	}
 
+	new->len = length;
 	new->next = *head;
 
 	*head = new;
