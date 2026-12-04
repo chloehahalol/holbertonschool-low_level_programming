@@ -4,23 +4,17 @@
 #include "lists.h"
 
 /**
- * add_node_end - adds a node at the end
- * @head: the first node
- * @str: the string of the new node to add
+ * create_node - creates a new node
+ * @str: pointer to a string
  *
- * Return: the memory add of the first node
+ * Return: a node object
  */
-list_t *add_node_end(list_t **head, const char *str)
+static list_t *create_node(const char *str)
 {
+	int length;
 	list_t *new;
-	list_t *temp;
 
-	int length = 0;
-
-	if (head == NULL || str == NULL)
-	{
-		return (NULL);
-	}
+	length = 0;
 
 	new = malloc(sizeof(list_t));
 
@@ -44,8 +38,34 @@ list_t *add_node_end(list_t **head, const char *str)
 
 	new->len = length;
 	new->next = NULL;
+	return (new);
+}
 
-	temp = *head;
+/**
+ * add_node_end - adds a node at the end
+ * @head: the first node
+ * @str: the string of the new node to add
+ *
+ * Return: the memory add of the first node
+ */
+list_t *add_node_end(list_t **head, const char *str)
+{
+	list_t *new;
+	list_t *temp;
+
+	if (head == NULL || str == NULL)
+	{
+		return (NULL);
+	}
+
+	new = create_node(str); /*Create new node*/
+
+	if (new == NULL)
+	{
+		return (NULL);
+	}
+
+	temp = *head; /*Iterate through list*/
 
 	if (temp == NULL)
 	{
@@ -58,7 +78,7 @@ list_t *add_node_end(list_t **head, const char *str)
 		temp = temp->next;
 	}
 
-	temp->next = new;
+	temp->next = new; /*Set last add to new node*/
 
 	return (new);
 }
