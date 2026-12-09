@@ -51,9 +51,9 @@ int print_char(va_list *args)
 
 /**
  * handle_conversion - returns a function based on the specifier
- * @args: user arguments
+ * @specfier: the type of character 
  *
- * Return: the address of the function pointer
+ * Return: a pointer to the address of the function pointer else NULL
  */
 int (*handle_conversion(char specifier))(va_list *args)
 {
@@ -112,7 +112,7 @@ int _printf(const char *format, ...)
 			{
 				count = print(&args);
 				if (count == -1)
-				{
+				`{
 					va_end(args);
 					return(-1);
 				}

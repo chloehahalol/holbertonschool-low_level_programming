@@ -7,5 +7,7 @@
 /*Prototypes*/
 int _printf(const char *format, ...);
 int (*handle_conversion(char specifier))(va_list *args);
+int print_char(va_list *args);
+int print_str(va_list *args);
 
 #endif
