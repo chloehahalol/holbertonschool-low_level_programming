@@ -1,0 +1,176 @@
+#include "main.h"
+#include <stdarg.h>
+
+/**
+ * print_str - prints %s
+ * @args: pointer to the users arguments
+ *
+ * Return: amount of bytes written
+ */
+int print_str(va_list *args)
+{
+	char *str;
+	int count;
+
+	count = 0;
+
+	str = va_arg(*args, char*);
+
+	if (str == NULL)
+	{
+		str = "(null)";
+	}
+
+	while (*str != '\0')
+	{
+		if (write(1, str, 1) == -1)
+		{
+			return (-1);
+		}
+		count++;
+		str++;
+	}
+
+	return (count);
+}
+
+/**
+ * print_char - prints characters with the %c
+ * @args: pointer to user's arguments
+ *
+ * Return: amount of bytes written
+ */
+int print_char(va_list *args)
+{
+	char c;
+
+	c = va_arg(*args, int);
+
+	return (write(1, &c, 1));
+}
+
+/**
+ * handle_conversion - returns a function based on the specifier
+ * @args: user arguments
+ *
+ * Return: the address of the function pointer
+ */
+int (*handle_conversion(char specifier))(va_list *args)
+{
+	if (specifier == 'c')
+	{
+		return (print_char);
+	}
+	else if (specifier == 's')
+	{
+		return (print_str);
+	}
+
+	return (NULL);
+}
+
+
+
+/**
+ * _printf - Produces the output according to the format
+ * @format: Pointer to the format string
+ *
+ * Return: The number of characters printed
+ */
+int _printf(const char *format, ...)
+{
+	va_list args;
+	int tot_count; /* Total count to return */
+	int count; /* Count for specific specifier */
+	int (*print)(va_list *args);
+
+	tot_count = 0;
+
+	if (format == NULL)
+	{
+		return (-1);
+	}
+
+	va_start(args, format);
+
+
+	while (*format != '\0')
+	{
+		if (*format == '%')
+		{
+			/* Make sure it's not a terminator */
+			if (*(format + 1) == '\0')
+			{
+				va_end(args);
+				return (-1);
+			}
+
+			/* Check what comes after the % */
+			print = handle_conversion(*(format+1));
+
+			if (print != NULL)
+			{
+				count = print(&args);
+				if (count == -1)
+				{
+					va_end(args);
+					return(-1);
+				}
+				tot_count = tot_count + count;
+			}
+
+			/* Edge case for %%  */
+			  else if (*(format + 1) == '%')
+			  {
+				  if (write(1, format, 1) == -1)
+				  {
+					  va_end(args);
+					  return (-1);
+				  }
+				  tot_count++;
+			  }
+			  /* Edge case for %* */
+			  else
+			  {
+				  count = write(1, format, 2);
+
+				  if (count != 2)
+				  {
+					  va_end(args);
+					  return (-1);
+				  }
+				  else
+				  {
+					  tot_count = tot_count + count;
+				  }
+
+			  }
+			  format++;
+		}
+		else if (write(1, format, 1) == -1)
+		{
+			va_end(args);
+			return (-1);
+		}
+		else
+		{
+			tot_count++;
+		}
+		format++;
+	}
+
+	va_end(args);
+	return (tot_count);
+}
+
+#ifndef MAIN_H
+#define MAIN_H
+
+#include <unistd.h>
+#include <stdarg.h>
+
+/*Prototypes*/
+int _printf(const char *format, ...);
+int (*handle_conversion(char specifier))(va_list *args);
+
+#endif
