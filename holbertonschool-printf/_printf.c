@@ -51,7 +51,7 @@ int print_char(va_list *args)
 
 /**
  * handle_conversion - returns a function based on the specifier
- * @specfier: the type of character 
+ * @specfier: the type of character
  *
  * Return: a pointer to the address of the function pointer else NULL
  */
@@ -65,7 +65,6 @@ int (*handle_conversion(char specifier))(va_list *args)
 	{
 		return (print_str);
 	}
-
 	return (NULL);
 }
 
@@ -93,69 +92,47 @@ int _printf(const char *format, ...)
 
 	va_start(args, format);
 
-
 	while (*format != '\0')
 	{
 		if (*format == '%')
 		{
-			/* Make sure it's not a terminator */
 			if (*(format + 1) == '\0')
 			{
 				va_end(args);
 				return (-1);
 			}
 
-			/* Check what comes after the % */
 			print = handle_conversion(*(format+1));
 
 			if (print != NULL)
 			{
 				count = print(&args);
-				if (count == -1)
-				`{
-					va_end(args);
-					return(-1);
-				}
-				tot_count = tot_count + count;
+			}
+			else if (*(format + 1) == '%')
+			{
+				count = write(1, format, 1);
+			}
+			else
+			{
+				count = write(1, format, 2);
+				if (count != 2)
+					count = -1;
 			}
 
-			/* Edge case for %%  */
-			  else if (*(format + 1) == '%')
-			  {
-				  if (write(1, format, 1) == -1)
-				  {
-					  va_end(args);
-					  return (-1);
-				  }
-				  tot_count++;
-			  }
-			  /* Edge case for %* */
-			  else
-			  {
-				  count = write(1, format, 2);
-
-				  if (count != 2)
-				  {
-					  va_end(args);
-					  return (-1);
-				  }
-				  else
-				  {
-					  tot_count = tot_count + count;
-				  }
-
-			  }
-			  format++;
+			format++;
 		}
-		else if (write(1, format, 1) == -1)
+		else
+		{	
+			count = write(1, format, 1);
+		}
+
+		if (count == -1)
 		{
 			va_end(args);
 			return (-1);
 		}
-		else
-		{
-			tot_count++;
-		}
+
+		tot_count = tot_count + count;
 		format++;
 	}
 
