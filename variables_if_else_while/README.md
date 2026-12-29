@@ -23,4 +23,8 @@ This project focuses on understanding how to write conditional statements by:
 | `5-print_numbers.c` | Prints single-digit decimal numbers from 0 to 9. | `for` loops, `printf()` |
 | `6-print_numberz.c` | Prints digits 0 to 9 using only `putchar()`. | ASCII, character arithmetic |
 | `7-print_tebahpla.c` | Prints the lowercase alphabet in reverse order. | Reverse iteration, loops |
-| `8-print_base16.c` | Prints single-digit hexadecimal values from 0 to f. | Hexadecimal, ASCII, loops|| `9-print_comb.c` | Prints decimal digits separated by commas and spaces. | Conditional statements, output formatting |
+| `8-print_base16.c` | Prints single-digit hexadecimal values from 0 to f. | Hexadecimal, ASCII, loops |
+| `9-print_comb.c` | Prints decimal digits separated by commas and spaces. | Conditional statements, output formatting |
+| `100-print_comb3.c` | Prints all unique combinations of two distinct digits in ascending order. | Nested loops, combination logic, output formatting |
+| `101-print_comb4.c` | Prints all unique combinations of three distinct digits in ascending order. | Nested loops, digit comparison, duplicate prevention |
+| `102-print_comb5.c` | Prints all unique combinations of two distinct two-digit numbers from 00 to 99. | Integer division, modulo, nested loops, digit extraction |
