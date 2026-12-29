@@ -2,7 +2,7 @@
 
 /**
  * main - prints all comb of 3 digits
- *  
+ *
  * Return: 0 when successful.
  */
 int main(void)
@@ -20,7 +20,7 @@ int main(void)
 		{
 			z = j + 1;
 			while (z < 10)
-			{	
+			{
 				putchar('0' + i);
 				putchar('0' + j);
 				putchar('0' + z);
