@@ -48,6 +48,10 @@ void print_times_table(int n)
 				_putchar('0' + middle);
 				_putchar('0' + right);
 			}
+			else if (j == 0)
+			{
+				_putchar('0' + multiply);
+			}
 			else
 			{
 				_putchar(' ');
