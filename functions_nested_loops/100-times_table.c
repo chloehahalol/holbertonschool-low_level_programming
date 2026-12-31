@@ -43,7 +43,7 @@ void print_times_table(int n)
 			{
 				left = multiply / 100;
 				middle = ((multiply / 10) % 10);
-				right = (multiply / 100) % 10;		
+				right = multiply % 10;		
 				_putchar('0' + left);
 				_putchar('0' + middle);
 				_putchar('0' + right);
