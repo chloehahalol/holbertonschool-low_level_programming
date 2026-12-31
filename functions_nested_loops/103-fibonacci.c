@@ -28,4 +28,5 @@ int main(void)
 		n2 = fsum;
 	}
 	printf("%d\n", even_sum);
+	return (0);
 }
