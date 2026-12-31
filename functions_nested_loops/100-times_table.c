@@ -19,36 +19,26 @@ void print_times_table(int n)
 	{
 		for (j = 0; j <= n; j++)
 		{
+			multiply = i * j;
 			if (j != 0)
 			{
 				_putchar(',');
 				_putchar(' ');
 
 				if (multiply < 100)
-				{
 					_putchar(' ');
-				}
 				if (multiply < 10)
-				{
 					_putchar(' ');
-				}
 			}
-
-
-			multiply = i * j;
 
 			if (multiply >= 100)
-			{
 				_putchar('0' + multiply / 100);
-			}
 
 			if (multiply >= 10)
-			{
 				_putchar('0' + ((multiply / 10) % 10));
-			}
 
 			_putchar('0' + multiply % 10);
 		}
 		_putchar('\n');
-	}	
+	}
 }
