@@ -1,7 +1,7 @@
 #include "stdio.h"
 
 /**
- * main - adds even values in the Fibonacci sequence 
+ * main - adds even values in the Fibonacci sequence
  *
  * Return: 0 on success
  */
