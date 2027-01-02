@@ -24,6 +24,6 @@ int main(void)
 		}
 		divisor++;
 	}
-	printf("%lu\n", prime);
+	printf("%lu\n", n);
 	return (0);
 }
