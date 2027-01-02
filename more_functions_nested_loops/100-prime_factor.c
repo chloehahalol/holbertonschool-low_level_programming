@@ -1,22 +1,29 @@
 #include "main.h"
+#include <stdio.h>
 
 /**
- * 
- * 612852475143 
- * 1. find all the prime factors
- * 2. find the largest of all the numbers
- * 3. prints a new line 
+ * largest_prime - finds and prints the largest prime number 
  *
+ * Return: 0 on success
  */
-void largest_prime(void)
+int main(void)
 {
-	int n;
-	int i;
-	
+	unsigned long n;
+	unsigned long divisor;
+	unsigned long prime;
+
+	divisor = 2;
 	n = 612852475143;
 
-	while (n % 2 == 0)
+	while (divisor <= n / divisor)
 	{
-		printf(n % 2);	
-	} 
+		while (n % divisor == 0)
+		{
+			prime = divisor;
+			n = n / divisor;
+		}
+		divisor++;
+	}
+	printf("%lu\n", prime);
+	return (0);
 }
