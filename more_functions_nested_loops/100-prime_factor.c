@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 /**
- * largest_prime - finds and prints the largest prime number
+ * main - finds and prints the largest prime number
  *
  * Return: 0 on success
  */
