@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 /**
- * largest_prime - finds and prints the largest prime number 
+ * largest_prime - finds and prints the largest prime number
  *
  * Return: 0 on success
  */
@@ -24,6 +24,10 @@ int main(void)
 		}
 		divisor++;
 	}
-	printf("%lu\n", n);
+	if (n > 1)
+	{
+		prime = n;
+	}
+	printf("%lu\n", prime);
 	return (0);
 }
